@@ -207,27 +207,42 @@ CreateUsers < ActiveRecord::Migration
 
 * The use of braces in ruby is optional, but in this project we will use only on parameters. In operators, all of then ‘(‘,')' , ‘{‘, '}', ‘[‘, ']' don’t use space before and after the parameter and  ‘=’, ‘<’, '>', ‘-’, ‘+’, ‘*’, ‘/’ use space before and after.
 
+#### Wrong
 ```ruby
 def update
     @vote = Vote.new(vote_params)
-    @vote.question_id = params[:question_id]
-    @vote.option_id = params[:vote][:option_id]
-
+    @vote.question_id=params[:question_id]
+    @vote.option_id=params[:vote][:option_id]
+    @votes.each{
+      |vote|
+      vote.description=nil
+    }
     if @vote.save
       redirect_to "/questions/#{@vote.question_id}/results" 
     end 
 
 end
 ```
+#### Right
+```ruby
+def update
+    @vote = Vote.new(vote_params)
+    @vote.question_id = params[:question_id]
+    @vote.option_id = params[:vote][:option_id]
+    @votes.each do |vote|
+      vote.description = nil
+    end
+    if @vote.save
+      redirect_to "/questions/#{@vote.question_id}/results" 
+    end 
 
+end
+```
 * To better read and understand the code, the use of two spaces for instructions that are related will be adopted as the standard of indentation. Each line will have a limit of 120 characters to be used.
+#### Wrong
 ```ruby
 
 class SessionsController < ApplicationController
-
-  def new
-    @home_page = true
-  end
 
   def create
     user = User.find_by(email: params[:session][:email].downcase)
@@ -236,16 +251,29 @@ class SessionsController < ApplicationController
       redirect_to root_path
       flash[:success] = "Logado com sucesso!"
     else
-      flash.now[:danger] = 'Combinação inválida de e-mail/senha'
+      flash.now[:danger] = 'Combinação inválida de e-mail/senha. Tente realizar o login novamente ou faça a recuperação de senha via e-mail'
       render 'new'
     end
   end
 
-  def destroy
-    if current_user
-      log_out
+end
+```
+
+#### Right
+```ruby
+class SessionsController < ApplicationController
+
+  def create
+    user = User.find_by(email: params[:session][:email].downcase)
+    if user && user.authenticate(params[:session][:password])
+      log_in user
+      redirect_to root_path
+      flash[:success] = "Logado com sucesso!"
+    else
+      flash.now[:danger] = 'Combinação inválida de e-mail/senha.' + 
+                           'Tente realizar o login novamente ou faça a recuperação de senha via e-mail'
+      render 'new'
     end
-    redirect_to login_path
   end
 
 end
