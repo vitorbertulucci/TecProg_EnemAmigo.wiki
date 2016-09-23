@@ -284,7 +284,8 @@ end
 ## 3. Methods:
 ###### [Summary](#summary3)
 
-* Methods must be written in Snake Case all in lower case.<br />
+* Methods must be written in Snake Case all in lower case.
+
 #### Wrong
 ```ruby
  def rateComment
