@@ -409,6 +409,8 @@ end
 ###### [Summary](#summary7)
 
 * Exception handling is used to prevent possible errors that may appear on the user's face. Exceptions in this project if its implementation is necessary, will be implemented in the same way as in ruby on rails using: begin, end and rescue.
+
+#### Right
 ```ruby
 def create
   @comment = Comment.new(comment_params)
@@ -432,10 +434,20 @@ end
 ###### [Summary](#summary8)
 
 * Every variable must be initialized and they should be declared when they will be used
+#### Right
 ```ruby
 count_user = 0
 ```
 * Every if statement must have an additional else statement
+#### Wrong
+```ruby
+    if @battle.save
+      new_battle_notification(@battle)
+      flash[:success] = "Convite enviado com sucesso!"
+      redirect_to battles_path
+    end
+```
+#### Right
 ```ruby
 	if @battle.save
       new_battle_notification(@battle)
