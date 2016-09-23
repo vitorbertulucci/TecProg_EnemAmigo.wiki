@@ -285,6 +285,14 @@ end
 ###### [Summary](#summary3)
 
 * Methods must be written in Snake Case all in lower case.<br />
+#### Wrong
+```ruby
+ def rateComment
+ def Rate_Comment
+ def RateComment
+```
+
+#### Right
 ```ruby
  def rate_comment
 ```
@@ -294,6 +302,20 @@ end
 ###### [Summary](#summary4)
 
 * Types of routes must stay together, and ordered by name.
+#### Wrong
+```ruby
+#questions
+  get 'questions/humans' => 'questions#humans'
+  get 'questions/recommended' => 'questions#recommended'
+  post 'questions/upload_questions'
+  get 'questions/languages' => 'questions#languages'
+  get 'questions/math' => 'questions#math'
+  post 'questions/upload_candidates_data'
+  get 'questions/upload' => 'questions#new'
+  get 'questions/nature' => 'questions#nature'
+```
+
+#### Right
 ```ruby
 #questions
   get 'questions/humans' => 'questions#humans'
@@ -316,7 +338,14 @@ end
 * There should always be the college name.
 
 * Class Header
-
+#### Wrong
+```ruby
+# Class:        comments_controller.rb.
+# Objective:    This class is designed to control the actions of comments within the Enem Amigo.
+# Project name: Enem Amigo.
+# University:   FGA - Universidade de Brasíilia UnB.
+```
+#### Right
 ```ruby
 # Class: comments_controller.rb.
 # Purpose: This class is designed to control the actions of comments within the Enem Amigo.
@@ -325,7 +354,14 @@ end
 ```
 
 * Method Header
+#### Wrong
+```ruby
+#Name:                  index
+#Description:           This method checks all medals a user doesn't have to display in the view.
+#Parameters and return: nothing and returns a object
+```
 
+#### Right
 ```ruby
 # Name: index
 # Objective: This method checks all medals a user doesn't have to display in the view.
@@ -339,11 +375,26 @@ end
 
 * Comments only in English and must be started in lower case 
 * Quick comments must use  a simple ‘#’ (just for comments in a single line).
+#### Wrong
+```ruby
+   =begin
+     count how many online users in the system.
+   =end
+```
+
+#### Right
 ```ruby
 # count how many online users in the system.
 ```
 * Those comments that are bigger than a single line must use '=begin' to start and '=end' to finish. 
 * The lines that begin and end the comments should not have a comments at it, and the content of comment must have an tabulation regarding the ‘=begin’ and ‘=end’
+#### Wrong
+```ruby
+   # A collaborative work for discipline Programming Techniques of
+   # the University of Brasilia. The the project license is AGPL v3
+   # Read.
+```
+#### Right
 ```ruby
 =begin
    A collaborative work for discipline Programming Techniques of
