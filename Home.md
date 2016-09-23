@@ -45,7 +45,7 @@ class topic < ActiveRecord::Base
 end
 ```
 
-#### Correct
+#### Right
 ```ruby
 class CompanyDenunciation < ActiveRecord::Base
 end
@@ -67,7 +67,7 @@ has_many :passiveBattles
 has_many :wonBattles
 ```
 
-#### Correct
+#### Right
 ```ruby
 has_many :active_battles
 has_many :passive_battles
@@ -110,7 +110,7 @@ class CommentsController < ApplicationController
 end
 ```
 
-#### Correct
+#### Right
 ```ruby
 class CommentsController < ApplicationController
 
@@ -165,18 +165,42 @@ end
 @pending_battles
 ```
 ### 1.5. There’s no case to use variables like ‘i’ or ‘j’. All variables must have an association to its context, like the following example (using an each-do):
+
+#### Wrong
 ```ruby
-def read
+  def read
+    
+    render :nothing => true
+    @notifications = current_user.notifications.where(visualized: false)
+    @notifications.each do |i|
+       i.update_attribute(:visualized, true)
+    end
+  
+   end
+```
+
+#### Right
+```ruby
+  def read
+    
     render :nothing => true
     @notifications = current_user.notifications.where(visualized: false)
     @notifications.each do |notification|
        notification.update_attribute(:visualized, true)
     end
+  
   end
 ```
 ### 1.6. There should always be a space before and after the inheritance. 
-Example: CreateUsers < ActiveRecord::Migration
+#### Wrong
+```ruby
+CreateUsers<ActiveRecord::Migration
+```
 
+#### Right
+```ruby
+CreateUsers < ActiveRecord::Migration
+```
 <a name="head2"></a>
 ## 2. Indent Style, braces and operators:
 ###### [Summary](#summary2)
