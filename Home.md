@@ -375,6 +375,7 @@ end
 
 * Comments only in English and must be started in lower case 
 * Quick comments must use  a simple ‘#’ (just for comments in a single line).
+
 #### Wrong
 ```ruby
    =begin
